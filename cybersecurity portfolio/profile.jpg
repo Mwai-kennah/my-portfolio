@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kennedy Mwai | Cybersecurity Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:#0a0f1c;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#0f172a;
+padding:15px;
+display:flex;
+justify-content:space-between;
+z-index:1000;
+}
+
+nav a{
+color:#00ffcc;
+margin:0 10px;
+text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.profile{
+width:140px;
+height:140px;
+border-radius:50%;
+border:3px solid #00ffcc;
+margin-bottom:15px;
+}
+
+h1{
+font-size:28px;
+}
+
+.typing{
+color:#00ffcc;
+margin-top:10px;
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 20px;
+max-width:900px;
+margin:auto;
+}
+
+h2{
+margin-bottom:20px;
+color:#00ffcc;
+}
+
+/* SKILLS */
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.skills span{
+background:#111827;
+padding:10px;
+border-radius:8px;
+}
+
+/* PROJECTS */
+
+.project{
+background:#111827;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:10px 15px;
+background:#00ffcc;
+color:black;
+text-decoration:none;
+border-radius:6px;
+}
+
+/* CONTACT */
+
+.contact p{
+margin:5px 0;
+}
+
+/* TERMINAL */
+
+.terminal{
+background:black;
+color:#00ffcc;
+padding:15px;
+margin-top:30px;
+font-family:'Share Tech Mono', monospace;
+}
+
+input{
+background:none;
+border:none;
+color:#00ffcc;
+outline:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div>Kennedy Mwai</div>
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<img src="profile.jpg" class="profile">
+
+<h1>Kennedy Mwai</h1>
+
+<p>Cybersecurity Specialist</p>
+
+<p class="typing">Protecting systems | Ethical Hacking | Network Security</p>
+
+<a href="#" class="btn">Download CV</a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p>
+I am a cybersecurity enthusiast focused on protecting systems, identifying vulnerabilities, and securing digital infrastructures.
+I have experience in penetration testing, network analysis, and ethical hacking techniques.
+</p>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2>Skills</h2>
+
+<div class="skills">
+
+<span>Ethical Hacking</span>
+<span>Penetration Testing</span>
+<span>Network Security</span>
+<span>Linux</span>
+<span>Python</span>
+<span>Wireshark</span>
+<span>Metasploit</span>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="project">
+<h3>Network Vulnerability Scanner</h3>
+<p>Scans networks and identifies open ports and vulnerabilities.</p>
+</div>
+
+<div class="project">
+<h3>Phishing Detection Tool</h3>
+<p>Detects phishing websites using URL analysis techniques.</p>
+</div>
+
+<div class="project">
+<h3>Traffic Analyzer</h3>
+<p>Analyzes network traffic for suspicious behavior.</p>
+</div>
+
+<a href="https://github.com/" class="btn">View GitHub</a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2>Contact</h2>
+
+<p>📞 0700276651</p>
+<p>📧 kenmwai65@gmail.com</p>
+
+</section>
+
+<!-- TERMINAL -->
+
+<section>
+
+<h2>Terminal</h2>
+
+<div class="terminal">
+
+<p>> type help</p>
+
+<p>> <input id="cmd"></p>
+
+<div id="output"></div>
+
+</div>
+
+</section>
+
+<script>
+
+const input=document.getElementById("cmd");
+const output=document.getElementById("output");
+
+input.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+let cmd=input.value;
+let res="";
+
+if(cmd==="help") res="about, skills, contact";
+else if(cmd==="about") res="Cybersecurity specialist Kennedy Mwai";
+else if(cmd==="skills") res="Ethical hacking, Linux, Python";
+else if(cmd==="contact") res="0700276651 | kenmwai65@gmail.com";
+else res="command not found";
+
+output.innerHTML+="<p>> "+cmd+"</p><p>"+res+"</p>";
+
+input.value="";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

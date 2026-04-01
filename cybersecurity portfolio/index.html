@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Share Tech Mono', monospace;
+}
+.profile-pic {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 2px solid #00ffcc;
+  box-shadow: 0 0 10px #00ffcc;
+}
+body {
+  background: black;
+  color: #00ffcc;
+  overflow-x: hidden;
+}
+
+/* MATRIX BACKGROUND */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.glow-box {
+<img src="profile.jpg" class="profile-pic">
+  border: 1px solid #00ffcc;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00ffcc;
+  max-width: 500px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+.typing {
+  margin-top: 10px;
+  font-size: 14px;
+  border-right: 2px solid #00ffcc;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(40, end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+/* SECTION */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* SKILLS */
+.skills span {
+  border: 1px solid #00ffcc;
+  padding: 8px 12px;
+  margin: 5px;
+  display: inline-block;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.skills span:hover {
+  background: #00ffcc;
+  color: black;
+}
+
+/* PROJECTS */
+.project {
+  border: 1px solid #00ffcc;
+  margin: 15px auto;
+  padding: 15px;
+  max-width: 400px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+/* BUTTONS */
+a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  background: #00ffcc;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="glow-box">
+    <h1>Your Name | Kennah Cybersecurity Specialist</h1>
+    <div class="typing">
+      Securing systems... Detecting threats... Ethical hacking...
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section>
+  <h2>[ Skills ]</h2>
+  <div class="skills">
+    <span>Ethical Hacking</span>
+    <span>Penetration Testing</span>
+    <span>Network Security</span>
+    <span>Linux</span>
+    <span>Python</span>
+    <span>Wireshark</span>
+    <span>Metasploit</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <h2>[ Projects ]</h2>
+
+  <div class="project">
+    <h3>🔍 Vulnerability Scanner</h3>
+    <p>Scans networks to identify open ports and security weaknesses.</p>
+    <a href="#">View Code</a>
+  </div>
+
+  <div class="project">
+    <h3>🎣 Phishing Detection Tool</h3>
+    <p>Detects malicious URLs using pattern recognition and analysis.</p>
+    <a href="#">View Code</a>
+  </div>
+
+  <div class="project">
+    <h3>📡 Network Traffic Analyzer</h3>
+    <p>Analyzes packets to detect suspicious activity in real time.</p>
+    <a href="#">View Code</a>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>[ Contact ]</h2>
+  <a href="#">GitHub</a>
+  <a href="#">LinkedIn</a>
+  <a href="#">Email</a>
+</section>
+
+<script>
+// MATRIX EFFECT
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let i = 0; i < columns; i++) {
+  drops[i] = 1;
+}
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#00ffcc";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+    if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>
